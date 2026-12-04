@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="38.0" prefWidth="413.0" style="-fx-border-color: black; -fx-border-width: 2;"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.work4.CommandController">
+
+   <children>
+      <Button fx:id="deleteButton" layoutX="14.0" layoutY="7.0" mnemonicParsing="false" onAction="#deleteCommand" text="X" />
+      <Button fx:id="upButton" layoutX="38.0" layoutY="7.0" mnemonicParsing="false" onAction="#upCommand" rotate="90.0" text="&lt;" />
+      <Button fx:id="downButton" layoutX="63.0" layoutY="7.0" mnemonicParsing="false" onAction="#downCommand" rotate="90.0" text="&gt;" />
+      <Label fx:id="commandLabel" layoutX="98.0" layoutY="11.0" text="&lt;command&gt;" />
+      <Label fx:id="arg1Label" layoutX="193.0" layoutY="11.0" text="&lt;arg1&gt;" />
+      <Label fx:id="arg2Label" layoutX="274.0" layoutY="11.0" text="&lt;arg2&gt;" />
+   </children>
+</AnchorPane>

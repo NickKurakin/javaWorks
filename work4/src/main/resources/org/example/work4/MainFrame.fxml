@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="403.0" prefWidth="714.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.work4.MainController">
+   <children>
+      <Pane prefHeight="85.0" prefWidth="448.0" style="-fx-border-color: black;">
+         <children>
+            <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#clearProgram" text="Сбросить выполнение программы" />
+            <Button layoutX="224.0" layoutY="14.0" mnemonicParsing="false" onAction="#doNextCommand" text="Выполнить следующую инструкцию" />
+            <Button fx:id="addCommandButton" layoutX="14.0" layoutY="46.0" mnemonicParsing="false" onAction="#addCommand" text="Добавить инструкцию:" />
+            <TextField fx:id="inputCommand" layoutX="163.0" layoutY="46.0" prefHeight="25.0" prefWidth="278.0" />
+         </children></Pane>
+      <ScrollPane layoutY="85.0" prefHeight="318.0" prefWidth="448.0">
+         <content>
+            <GridPane fx:id="allCommands" prefWidth="444.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+            </GridPane>
+         </content>
+      </ScrollPane>
+      <Pane layoutX="448.0" prefHeight="85.0" prefWidth="266.0" style="-fx-border-color: black;">
+         <children>
+            <Label layoutX="6.0" layoutY="6.0" text="Значение регистров">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <HBox layoutX="3.0" layoutY="26.0" prefHeight="54.0" prefWidth="260.0">
+               <children>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="A" />
+                        <Label fx:id="valA" alignment="CENTER" maxWidth="1.7976931348623157E308" text="&lt;valA&gt;" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="B" />
+                        <Label fx:id="valB" alignment="CENTER" maxWidth="1.7976931348623157E308" text="&lt;valB&gt;" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="C" textAlignment="CENTER" />
+                        <Label fx:id="valC" alignment="CENTER" maxWidth="1.7976931348623157E308" text="&lt;valC&gt;" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="D" textAlignment="CENTER" />
+                        <Label fx:id="valD" alignment="CENTER" maxWidth="1.7976931348623157E308" text="&lt;valD&gt;" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </Pane>
+      <Pane layoutX="448.0" layoutY="85.0" prefHeight="118.0" prefWidth="266.0" style="-fx-border-color: black;">
+         <children>
+            <Label layoutX="8.0" layoutY="6.0" text="Состояние памяти">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ScrollPane layoutX="6.0" layoutY="26.0" prefHeight="85.0" prefWidth="253.0">
+               <content>
+                  <GridPane fx:id="memGrid" prefHeight="30.0" prefWidth="238.0">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                  </GridPane>
+               </content>
+            </ScrollPane>
+         </children>
+      </Pane>
+      <ScrollPane layoutX="448.0" layoutY="202.0" prefHeight="200.0" prefWidth="266.0">
+        <content>
+          <AnchorPane prefWidth="247.0">
+               <children>
+                  <VBox layoutX="5.0" layoutY="6.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="5.0">
+                     <children>
+                        <Pane prefHeight="31.0" prefWidth="238.0" style="-fx-border-color: black;">
+                           <children>
+                              <Label layoutX="6.0" layoutY="6.0" text="Частая инструкция: ">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="popularCommand" layoutX="126.0" layoutY="6.0" text="&lt;command&gt;" textFill="#3867ff" />
+                           </children>
+                        </Pane>
+                        <Pane prefWidth="238.0" style="-fx-border-color: black;">
+                           <children>
+                              <Label layoutX="6.0" layoutY="6.0" text="Частота инструкций:">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <GridPane fx:id="instructionFrequency" layoutX="4.0" layoutY="24.0" prefWidth="231.0">
+                                <columnConstraints>
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                              </GridPane>
+                           </children>
+                        </Pane>
+                        <Pane prefHeight="25.0" prefWidth="238.0" style="-fx-border-color: black;">
+                           <children>
+                              <Label layoutX="6.0" layoutY="4.0" text="Диапазон памяти:">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="range" layoutX="119.0" layoutY="4.0" text="&lt;range&gt;" textFill="#00ae03" />
+                           </children>
+                        </Pane>
+                        <Pane prefWidth="238.0" style="-fx-border-color: black;">
+                           <children>
+                              <Label layoutX="6.0" layoutY="6.0" text="Групировка">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <VBox fx:id="commandLists" layoutX="7.0" layoutY="30.0" prefWidth="225.0" />
+                           </children></Pane>
+                        <Pane prefWidth="200.0" style="-fx-border-color: black;">
+                           <children>
+                              <Button layoutX="6.0" layoutY="8.0" mnemonicParsing="false" onAction="#findRegister" text="Фильтровать по регистру:" />
+                              <TextField fx:id="findedRegisterField" layoutX="169.0" layoutY="8.0" prefHeight="25.0" prefWidth="55.0" />
+                              <GridPane fx:id="registerCommands" layoutX="6.0" layoutY="42.0" prefHeight="30.0" prefWidth="224.0">
+                                <columnConstraints>
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                              </GridPane>
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+               </children></AnchorPane>
+        </content>
+      </ScrollPane>
+   </children>
+</AnchorPane>
